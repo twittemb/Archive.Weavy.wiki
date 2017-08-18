@@ -90,8 +90,3 @@ Let's get back to Weavy. We saw that combinaisons of Warps and Wefts are weaved 
 As well as real Wool is the raw stuff needed to weave some fabric when a warp and a weft are knitted, we need some kind of WoolBag in which developpers will store references to the services that will be needed by the UIViewControllers when they are weaved.
 
 WoolBags are basically containers that can be injected into whatever the Loom can produce (UIViewControllers, View Models, ...).
-
-## Demo Application
-A demo application is provided to illustrate the core mechanisms of weaving. It consists of:
-- a main ApplicationWarp that represents the basic application navigation (a dashboard composed of two screens in a navigation stack)
-- an OnboardingWarp that represents an onboarding wizard that can be triggered within the first dashboard page (or automatically after 10s). The onboarding is composed of three screens in a navigation stack)
