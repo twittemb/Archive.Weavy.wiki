@@ -48,31 +48,34 @@ Weavy is born from all that experience and addressed the two mains concerns that
 
 # The core principles
 
-This is how I imagine the weaving pattern:
+This is how I imagine the weaving pattern in a simple application:
 <p align="center">
 <img src="https://raw.githubusercontent.com/twittemb/Weavy/develop/Resources/weavy_weaving.png" width="480"/>
 </p>
 
-Here we have three Warps: **Application**, **Onboarding** and **Settings** which describe the three main navigation sections of the app.
-We also have three Wefts: **Dashboard** (the default weft triggered at the app bootstrap), **Set the server** and **Login**.
+How do I read this ?
 
-Each one of these wefts will be triggered either because of user actions or because of the backend state.
+- Here we have three warps: **Application**, **Onboarding** and **Settings** which describe the three main navigation sections of the application.
+- We also have three wefts: **Dashboard** (the default weft triggered at the application bootstrap), **Set the server** and **Login**.
+
+Each one of these wefts will be triggered either because of user actions or because of backend state changes.
+The crossing between a warp and a weft represented by a colored chip will be a specific navigation action (such as a UIViewController appearance).
 
 As we can see, some wefts are used in multiple warps and their triggering will lead to the display of the same screen, but with different presentation options. Sometimes these screens will popup and sometimes they will be pushed in a navigation stack.
 This sketch illustrates how we can factorize UIViewControllers and Storyboards.
 
 ## Warp, Weft and Stitch
 Combinaisons of Warps and Wefts describe all the possible navigation patterns within your application.
-Each warp defines a clear navigation area (that makes your application divided in well defined parts) in which every Weft represent a specific presentation of a screen. This representation is called a Stitch. A Stitch can be presented in different ways such as "popup" or regular "show" screens.
+Each **warp** defines a clear navigation area (that makes your application divided in well defined parts) in which every **weft** represent a specific presentation of a screen. This representation is called a **Stitch**. A **Stitch** can be presented in different ways such as "popup" or regular "show" screens.
 
 ## Weftable
 The basic principle of navigation is very simple: it consists of successive views transitions in response to application state changes. These changes are usually due to users interactions (such as button clicking or list picking), but they can also come from a low level layer of your application. We can imagine that a lose of network session could lead to a signin screen appearance.
 
 The most generic way of considering all this is to imagine that anything in the application can lead to a change of navigation state. We need a way to express these changes. As we saw, a combinaison of a Warp and a Weft represent a navigation action. As well as Warps can define your application areas, Wefts can define these navigation state changes inside these areas.
 
-Considering this, a Weftable is basically "something" in the application which is able to express a new Weft, and as a consequence a navigation state change, leading to a navigation action.
+Considering this, a **Weftable** is basically "something" in the application which is able to express a new **Weft**, and as a consequence a navigation state change, leading to a navigation action.
 
-A Weft can embed inner values (such as Ids, URLs, ...) that will be propagated to screens presented by the weaving process.
+A **Weft** can even embed inner values (such as Ids, URLs, ...) that will be propagated to screens presented by the weaving process.
 
 ## Loom
 A loom is a just a tool for the developper. Once he has defined the suitable combinations of Warps and Wefts representing the navigation possibilities, the job of the loom is to weave these combinaisons into patterns according to navigation state changes induced by Weftables. It is up to the developper to:
