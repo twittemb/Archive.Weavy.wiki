@@ -1,6 +1,3 @@
-# About
-Weavy is a navigation framework for iOS applications based on a weaving pattern
-
 # Navigation concerns
 Regarding navigation within an iOS application, two choices are available:
 - Use the builtin mechanism provided by Apple and Xcode: storyboard and segues
