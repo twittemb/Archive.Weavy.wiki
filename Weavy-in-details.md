@@ -31,7 +31,7 @@ But I was torn appart as soon as navigation was to be designed:
 - How do I control the flow of the application ?
 - How do I get rid of the navigation boilerplate code from the ViewControllers ?
 
-As time went by, my conception of an iOS application went from MVCs with one Storyboard, to MVCs with multiple Storyboards, to finally reach what we could name one of the nowadays best practices: MVVM with Coordinator flows. Which is perfectly fine because we can play with dependency injection, ViewControllers reusibility, testability. I had the chance to apply this pattern to huge and complex applications in production. But in the end, there were still a couple of issues that bothered me:
+As time went by, my conception of an iOS application went from MVC with one Storyboard, to MVC with multiple Storyboards, to finally reach what we could name one of the nowadays best practices: MVVM with Flow coordinator. Which is perfectly fine because we can play with dependency injection, ViewControllers reusibility, testability. I had the chance to apply this pattern to huge and complex applications in production. But in the end, there were still a couple of issues that bothered me:
 - I always had to write the Coordinator pattern, again and again,
 - there were a lot of delegation patterns used to allow ViewModels to communicate back with Coordinators.
 
