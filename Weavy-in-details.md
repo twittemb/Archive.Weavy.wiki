@@ -87,7 +87,3 @@ A loom is a just a tool for the developper. Once he has defined the suitable com
 - provide the Weftables that will trigger the Loom weaving process.
 
 Let's get back to Weavy. We saw that combinaisons of Warps and Wefts are weaved into Stitches that represent screens to be displayed. The big advantage of doing this programmatically is that we have the opportunity to inject whatever service we want into the UIViewControllers the Loom will instantiate. The only thing we need at this point is a a mechanism that will help the developper to provide these services.
-
-As well as real Wool is the raw stuff needed to weave some fabric when a warp and a weft are knitted, we need some kind of WoolBag in which developpers will store references to the services that will be needed by the UIViewControllers when they are weaved.
-
-WoolBags are basically containers that can be injected into whatever the Loom can produce (UIViewControllers, View Models, ...).
